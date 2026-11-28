@@ -229,6 +229,7 @@ export class MagicHourClient {
       for (const [key, value] of Object.entries(extraHeaders ?? {}))
         if (value !== undefined) headers.set(key, value);
       headers.set("Authorization", `Bearer ${this.settings.apiKey.trim()}`);
+      if (!headers.has("X-MagicHour-Source")) headers.set("X-MagicHour-Source", "browser-client");
       headers.set("Accept", "application/json");
       if (body !== undefined) headers.set("Content-Type", "application/json");
       const request: PreparedRequest = {
