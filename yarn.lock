@@ -290,10 +290,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@magichourhq/api-types@npm:0.3.10":
-  version: 0.3.10
-  resolution: "@magichourhq/api-types@npm:0.3.10"
-  checksum: 10/46055e3c10dfcbbfccb73c21f80bf68701105b7d31620d6c7ebab3bfc8857aecc83c30fdba4fd9138932d2b347bc54275ce09705ecaf6a992fd764a75d21e5d7
+"@magichourhq/api-types@npm:0.3.11":
+  version: 0.3.11
+  resolution: "@magichourhq/api-types@npm:0.3.11"
+  checksum: 10/2bba4723de0727024d7761bd4a3367ea47f75fa40034493c2872fff40f09a9ca3b54ed6d7813892b513c42d79e4f8ffd26ec5f99f903752278d58c599b2aa6a4
   languageName: node
   linkType: hard
 
@@ -301,7 +301,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@magichourhq/browser-client@workspace:."
   dependencies:
-    "@magichourhq/api-types": "npm:0.3.10"
+    "@magichourhq/api-types": "npm:0.3.11"
     "@types/node": "npm:^24.0.0"
     "@vitest/coverage-v8": "npm:^5.1.0"
     tsx: "npm:^4.20.0"
