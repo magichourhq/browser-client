@@ -7,6 +7,10 @@ export class MagicHourError extends Error {
   readonly creditsAvailable?: number;
   /** Credit cost of the rejected request. */
   readonly creditsRequired?: number;
+  /** Model priced in `creditsRequired`. Send it back on retry to keep that price. */
+  readonly model?: string;
+  /** Resolution priced in `creditsRequired`. Send it back on retry to keep that price. */
+  readonly resolution?: string;
   /** What the account owner can do about the rejection, when the API provides it. */
   readonly nextAction?: ImageToVideoCreateResponse402["next_action"];
   constructor(
@@ -18,7 +22,10 @@ export class MagicHourError extends Error {
     readonly code?: string,
     /** Credits missing for this request, when the API returns `insufficient_credits`. */
     readonly creditShortfall?: number,
-    creditDetails?: Pick<MagicHourError, "creditsAvailable" | "creditsRequired" | "nextAction">
+    creditDetails?: Pick<
+      MagicHourError,
+      "creditsAvailable" | "creditsRequired" | "model" | "resolution" | "nextAction"
+    >
   ) {
     super(
       projectId ? formatMessage({ ...messages.projectRecovery }, { message, projectId }) : message
@@ -26,6 +33,8 @@ export class MagicHourError extends Error {
     this.name = "MagicHourError";
     this.creditsAvailable = creditDetails?.creditsAvailable;
     this.creditsRequired = creditDetails?.creditsRequired;
+    this.model = creditDetails?.model;
+    this.resolution = creditDetails?.resolution;
     this.nextAction = creditDetails?.nextAction;
   }
 }

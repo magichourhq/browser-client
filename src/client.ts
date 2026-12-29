@@ -24,9 +24,26 @@ type RequestHeaders = Record<string, string | undefined>;
 /** Reads the API's documented error fields. Anything else is dropped. */
 async function apiError(response: Response): Promise<Partial<ImageToVideoCreateResponse402>> {
   try {
-    const { code, message, credit_shortfall, credits_available, credits_required, next_action } =
-      Object(JSON.parse(await response.text()));
-    return { code, message, credit_shortfall, credits_available, credits_required, next_action };
+    const {
+      code,
+      message,
+      credit_shortfall,
+      credits_available,
+      credits_required,
+      model,
+      resolution,
+      next_action,
+    } = Object(JSON.parse(await response.text()));
+    return {
+      code,
+      message,
+      credit_shortfall,
+      credits_available,
+      credits_required,
+      model,
+      resolution,
+      next_action,
+    };
   } catch {
     return {};
   }
@@ -255,8 +272,16 @@ export class MagicHourClient {
         messages.networkError
       );
       if (!response.ok) {
-        const { code, message, credit_shortfall, credits_available, credits_required, next_action } =
-          await apiError(response);
+        const {
+          code,
+          message,
+          credit_shortfall,
+          credits_available,
+          credits_required,
+          model,
+          resolution,
+          next_action,
+        } = await apiError(response);
         throw new MagicHourError(
           // The status is on the error, so the API's own message is enough when it has one.
           message || this.formatMessage(messages.apiHttpError, { status: response.status }),
@@ -268,6 +293,8 @@ export class MagicHourClient {
           {
             creditsAvailable: credits_available,
             creditsRequired: credits_required,
+            model,
+            resolution,
             nextAction: next_action && { type: next_action.type, reason: next_action.reason },
           }
         );
